@@ -213,6 +213,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 .sp.dk .mini .mh{background:#f2f3f5}
 .sp.dk .mini .mhero{background:#0a5cff}
 .sp.dk .mini .mc i{background:#3a404b}
+.scr iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;pointer-events:none;background:#fff;opacity:0;transition:opacity .4s}
+.scr.live iframe{opacity:1}
+.scr.live .mini{visibility:hidden}
+html.embed{scroll-behavior:auto;scrollbar-width:none}
+html.embed::-webkit-scrollbar{display:none}
 /* motion: developer and data-analyst touches */
 .code,.cell,.console pre,.console .bar,.console .foot,.readout,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
 .hero-bg{background-image:radial-gradient(color-mix(in srgb,var(--ink) 13%,transparent) 1px,transparent 1.5px);background-size:22px 22px}
@@ -472,9 +477,9 @@ svg.drawn .pk{opacity:1;animation:none}
       <figure class="pic amber">
         <div class="sp" id="sp">
           <div class="sp-bar"><span class="url">zarifzakwan-jpg.github.io</span><span class="chip on">Sync on</span><span class="chip" id="spTheme">Light</span><span class="chip">True size</span></div>
-          <div class="wall"><div class="dev tv"><div class="scr"><div class="mini"><i class="mh"></i><i class="mhero"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i><i class="mt s"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i></div></div><span>TV</span></div><div class="dev lap"><div class="scr"><div class="mini"><i class="mh"></i><i class="mhero"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i><i class="mt s"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i></div></div><span>Laptop</span></div><div class="dev tab"><div class="scr"><div class="mini"><i class="mh"></i><i class="mhero"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i><i class="mt s"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i></div></div><span>Tablet</span></div><div class="dev fold"><div class="scr"><div class="mini"><i class="mh"></i><i class="mhero"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i><i class="mt s"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i></div></div><span>Fold</span></div><div class="dev ph over"><div class="scr"><div class="mini"><i class="mh"></i><i class="mhero"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i><i class="mt s"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i></div></div><b class=ovt>↔ +24px</b><span>Phone</span></div><div class="dev watch"><div class="scr"><div class="mini"><i class="mh"></i><i class="mhero"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i><i class="mt s"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i></div></div><span>Watch</span></div></div>
+          <div class="wall"><div class="dev tv"><div class="scr"><div class="mini"><i class="mh"></i><i class="mhero"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i><i class="mt s"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i></div></div><span>TV</span></div><div class="dev lap"><div class="scr"><div class="mini"><i class="mh"></i><i class="mhero"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i><i class="mt s"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i></div></div><span>Laptop</span></div><div class="dev tab"><div class="scr"><div class="mini"><i class="mh"></i><i class="mhero"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i><i class="mt s"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i></div></div><span>Tablet</span></div><div class="dev fold"><div class="scr"><div class="mini"><i class="mh"></i><i class="mhero"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i><i class="mt s"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i></div></div><span>Fold</span></div><div class="dev ph"><div class="scr"><div class="mini"><i class="mh"></i><i class="mhero"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i><i class="mt s"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i></div></div><span>Phone</span></div><div class="dev watch"><div class="scr"><div class="mini"><i class="mh"></i><i class="mhero"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i><i class="mt s"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i></div></div><span>Watch</span></div></div>
         </div>
-        <figcaption>This portfolio on six of the 84 screens, scrolling in sync. The phone shows the overflow warning.</figcaption>
+        <figcaption id="spCap">Six of the 84 screens, scrolling in sync.</figcaption>
       </figure>
     </article>
 
@@ -599,7 +604,17 @@ svg.drawn .pk{opacity:1;animation:none}
 
 <script>
 {
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EMB=window.name==='spframe';
+const RM=EMB||matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(EMB){
+  document.documentElement.classList.add('embed');
+  addEventListener('message',e=>{
+    if(e.source!==parent||!e.data||typeof e.data!=='object')return;
+    const d=e.data;
+    if(d.sp==='scroll'){const m=document.documentElement.scrollHeight-innerHeight;scrollTo(0,Math.max(0,Math.min(1,+d.f||0))*m)}
+    else if(d.sp==='theme')document.documentElement.dataset.theme=d.dark?'dark':'light';
+  });
+}
 if(!RM)document.documentElement.classList.add('js');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
@@ -868,10 +883,38 @@ const pb=document.getElementById('pbi');
 if(!RM){pb.classList.add('wait');io([pb],()=>setTimeout(()=>pb.classList.remove('wait'),150),.3)}
 }
 
-/* ScreenPad: flip every screen between light and dark */
+/* ScreenPad: load this very site in each screen at the device's real width */
 {
-const sp=document.getElementById('sp'),st=document.getElementById('spTheme');
-if(!RM)setInterval(()=>{const d=sp.classList.toggle('dk');st.textContent=d?'Dark':'Light'},4500);
+const sp=document.getElementById('sp'),st=document.getElementById('spTheme'),cap=document.getElementById('spCap');
+const LIVE=!EMB&&/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const DW={tv:1920,lap:1440,tab:820,fold:690,ph:390,watch:216};
+const frames=[];
+const fit=()=>frames.forEach(([scr,f,w])=>{const sc=scr.clientWidth/w;if(!sc)return;f.style.width=w+'px';f.style.height=(scr.clientHeight/sc)+'px';f.style.transform=`scale(${sc})`});
+if(LIVE){
+  cap.textContent="This portfolio, loaded live in each screen at that device's real width, scrolling in sync.";
+  io([sp],()=>{
+    sp.querySelectorAll('.dev').forEach(dev=>{
+      const k=Object.keys(DW).find(c=>dev.classList.contains(c)),scr=dev.querySelector('.scr');
+      const f=document.createElement('iframe');
+      f.name='spframe';f.title='Portfolio at '+DW[k]+'px wide';f.tabIndex=-1;f.setAttribute('aria-hidden','true');
+      f.src=location.pathname;
+      f.addEventListener('load',()=>scr.classList.add('live'));
+      scr.appendChild(f);frames.push([scr,f,DW[k]]);
+    });
+    fit();new ResizeObserver(fit).observe(sp);
+  },.05);
+}
+let dark=false,vis=false;
+const send=m=>frames.forEach(([,f])=>{try{f.contentWindow.postMessage(m,'*')}catch(e){}});
+if(!RM){
+  setInterval(()=>{dark=!dark;sp.classList.toggle('dk',dark);st.textContent=dark?'Dark':'Light';send({sp:'theme',dark})},5000);
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(sp);
+  const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+  const prof=t=>t<.1?0:t<.5?ease((t-.1)/.4):t<.62?1:t<.95?1-ease((t-.62)/.33):0;
+  let lastSend=0;
+  const loop=now=>{if(vis&&frames.length&&now-lastSend>40){lastSend=now;send({sp:'scroll',f:prof((now%16000)/16000)*.42})}requestAnimationFrame(loop)};
+  requestAnimationFrame(loop);
+}
 }
 
 /* ---------- copy email ---------- */
