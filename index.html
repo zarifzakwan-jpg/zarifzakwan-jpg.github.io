@@ -83,7 +83,7 @@ svg:not(.drawn) .path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s
 .mlab{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;list-style:none;margin:0;padding:0}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
-.fig{position:relative;min-height:260px}
+.fig{position:relative;min-height:230px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig text{font:600 13px Figtree,system-ui,sans-serif;fill:#fff}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
@@ -164,8 +164,17 @@ svg.drawn .pk{opacity:1;animation:none}
 .matrix span.pop{animation:pop .45s cubic-bezier(.3,1.4,.5,1) both}
 @keyframes pop{from{transform:scale(.5);opacity:0}}
 .rwrap{position:relative}
-.token{position:absolute;left:7px;top:14px;width:14px;height:14px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(255,255,255,.35);animation:travel 7s cubic-bezier(.6,0,.4,1) infinite}
-@keyframes travel{0%,6%{top:14px}88%,100%{top:calc(100% - 28px)}}
+.token{position:absolute;left:7px;top:15px;width:14px;height:14px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(255,255,255,.35);transition:top .9s cubic-bezier(.6,0,.4,1);z-index:1}
+.route.seq li b,.route.seq li span{transition:opacity .45s,transform .45s}
+.route.seq li b{opacity:.4}
+.route.seq li span{opacity:0;transform:translateY(-6px)}
+.route.seq li.on b{opacity:1}
+.route.seq li.on span{opacity:.9;transform:none}
+.route.seq li::before{transition:background .3s}
+.route.seq li.on::before{background:var(--amber)}
+.scene{width:100%;height:auto;display:block;max-height:300px;overflow:visible}
+.scene text{font-family:Figtree,system-ui,sans-serif;font-weight:800}
+.stats div:first-child{grid-column:1/-1}
 .receipt tr{transition:opacity .3s,transform .3s}
 .receipt tr.wait{opacity:0;transform:translateY(-8px)}
 .readout{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;background:rgba(0,0,0,.22);border-radius:6px;padding:8px 12px;margin-top:-6px}
@@ -206,7 +215,7 @@ svg.drawn .pk{opacity:1;animation:none}
       <h2 class="bar" id="board-h"><i style="--c:var(--red)"></i><i style="--c:var(--amber)"></i><i style="--c:var(--green)"></i><span>status.sql</span></h2>
       <pre id="query"><span class="kw">SELECT</span> status, detail <span class="kw">FROM</span> zarif;</pre>
       <dl>
-        <div class="row"><dt><span class="roundel" style="--c:var(--blue)"></span>Next</dt><dd>Data analyst, analytics engineer or AI/ML engineer<small>Open to roles after the internship</small></dd></div>
+        <div class="row"><dt><span class="roundel" style="--c:var(--blue)"></span>Next</dt><dd>Data analyst, developer, analytics engineer or AI/ML engineer<small>Open to roles after the internship</small></dd></div>
         <div class="row"><dt><span class="roundel" style="--c:var(--red)"></span>Now</dt><dd>Risk Management intern, MIMOS Berhad<small>Feb 2026 to Feb 2027</small></dd></div>
         <div class="row"><dt><span class="roundel" style="--c:var(--green)"></span>Studying</dt><dd>BSc Data Analytics (Hons), UMT<small>Final year, since Oct 2023</small></dd></div>
       </dl>
@@ -257,6 +266,48 @@ svg.drawn .pk{opacity:1;animation:none}
         <ul class="chips"><li>Python</li><li>OpenCV</li><li>MediaPipe</li><li>Head pose estimation</li><li>pytest</li></ul>
       </div>
       <figure class="pic">
+        <svg class="scene" id="scene" viewBox="0 0 400 236" role="img" aria-label="Front view of a car: through the windscreen the driver blinks, yawns and nods off with ZZZ, and a drowsiness alert flashes">
+          <defs>
+            <clipPath id="wsClip"><path d="M100 120 L122 54 Q125 46 134 46 L266 46 Q275 46 278 54 L300 120 Z"/></clipPath>
+            <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3a73"/><stop offset="1" stop-color="#0a1a3a"/></linearGradient>
+          </defs>
+          <ellipse cx="200" cy="224" rx="170" ry="9" fill="rgba(0,0,0,.28)"/>
+          <rect x="62" y="184" width="46" height="40" rx="9" fill="#111"/>
+          <rect x="292" y="184" width="46" height="40" rx="9" fill="#111"/>
+          <path d="M86 98 L64 96 Q56 96 56 104 L56 110 Q56 116 64 116 L92 114 Z" fill="#fff"/>
+          <path d="M314 98 L336 96 Q344 96 344 104 L344 110 Q344 116 336 116 L308 114 Z" fill="#fff"/>
+          <path d="M84 126 L110 46 Q114 34 128 34 L272 34 Q286 34 290 46 L316 126 Z" fill="#fff"/>
+          <path d="M100 120 L122 54 Q125 46 134 46 L266 46 Q275 46 278 54 L300 120 Z" fill="url(#glass)"/>
+          <g clip-path="url(#wsClip)">
+            <rect x="152" y="58" width="96" height="74" rx="16" fill="#0d1022"/>
+            <path d="M144 124 Q146 100 200 98 Q254 100 256 124 Z" fill="#e6261f"/>
+            <rect x="192" y="88" width="16" height="14" fill="#a8703f"/>
+            <g id="dhead">
+              <ellipse cx="200" cy="78" rx="19" ry="21" fill="#c68b5a"/>
+              <path d="M181 76 Q179 54 200 54 Q222 54 219 76 Q215 64 200 64 Q186 64 181 76 Z" fill="#1a1a1a"/>
+              <path d="M186 70 L196 69 M204 69 L214 70" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
+              <ellipse id="eyeL" cx="191" cy="77" rx="3.4" ry="3.6" fill="#111"/>
+              <ellipse id="eyeR" cx="209" cy="77" rx="3.4" ry="3.6" fill="#111"/>
+              <g id="lms" fill="#3fd18b"><circle cx="185" cy="77" r="1.2"/><circle cx="197" cy="77" r="1.2"/><circle cx="188" cy="72.5" r="1.2"/><circle cx="194" cy="72.5" r="1.2"/><circle cx="188" cy="81.5" r="1.2"/><circle cx="194" cy="81.5" r="1.2"/><circle cx="203" cy="77" r="1.2"/><circle cx="215" cy="77" r="1.2"/><circle cx="206" cy="72.5" r="1.2"/><circle cx="212" cy="72.5" r="1.2"/><circle cx="206" cy="81.5" r="1.2"/><circle cx="212" cy="81.5" r="1.2"/></g>
+              <ellipse id="mouth" cx="200" cy="90" rx="5" ry="1.4" fill="#5a2a1a"/>
+            </g>
+            <rect x="96" y="110" width="208" height="14" fill="#1b1b1f"/>
+            <path d="M166 119 Q200 103 234 119" stroke="#2a2a30" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <circle cx="172" cy="114" r="5" fill="#c68b5a"/><circle cx="228" cy="114" r="5" fill="#c68b5a"/>
+          </g>
+          <path d="M130 50 L152 50 L120 116 L106 116 Z" fill="rgba(255,255,255,.1)"/>
+          <path d="M58 126 L342 126 L360 146 L40 146 Z" fill="#eef0f3"/>
+          <path d="M40 146 L360 146 L360 196 Q360 206 350 206 L50 206 Q40 206 40 196 Z" fill="#fff"/>
+          <rect x="40" y="190" width="320" height="16" rx="6" fill="#d9dce1"/>
+          <rect x="146" y="152" width="108" height="28" rx="9" fill="#1b1b1f"/>
+          <path d="M154 160 H246 M154 166 H246 M154 172 H246" stroke="#3a3a40" stroke-width="2"/>
+          <rect id="hlL" x="58" y="152" width="70" height="20" rx="10" fill="#fff6cc"/>
+          <rect id="hlR" x="272" y="152" width="70" height="20" rx="10" fill="#fff6cc"/>
+          <rect x="168" y="186" width="64" height="16" rx="3" fill="#fff" stroke="#111" stroke-width="2"/>
+          <text x="200" y="198.5" text-anchor="middle" font-size="11" fill="#111">AWAKE 1</text>
+          <g id="zzz" fill="#fff" stroke="#0a1a3a" stroke-width="3" paint-order="stroke"><text id="z0" font-size="15">Z</text><text id="z1" font-size="19">Z</text><text id="z2" font-size="23">Z</text></g>
+          <g id="alertB" opacity="0"><rect x="128" y="4" width="144" height="24" rx="12" fill="#ffb400"/><text x="200" y="21" text-anchor="middle" font-size="13" fill="#111">Drowsiness alert</text></g>
+        </svg>
         <div class="fig"><svg id="earsvg" aria-label="Eye aspect ratio over 60 seconds: short blink dips, and one long closure that raises an alert"></svg></div>
         <p class="readout" id="readout" aria-hidden="true"><span>t <b id="r-t">0.0s</b></span><span>EAR <b id="r-v">0.30</b></span><span>closed <b id="r-p">0.0%</b></span><span class="st" id="r-s">open</span></p>
         <div class="stats">
@@ -264,7 +315,7 @@ svg.drawn .pk{opacity:1;animation:none}
           <div><b><span data-to="100">100</span>%</b><span>deliberate eye closures caught</span></div>
           <div><b><span data-to="93">93</span>%</b><span>frames placed in the right gaze zone, no false phone alerts</span></div>
         </div>
-        <figcaption>Trace is illustrative. Figures are from my own desk tests.</figcaption>
+        <figcaption>Driver and trace are illustrative and play in sync. Figures are from my own desk tests.</figcaption>
       </figure>
     </article>
 
@@ -412,7 +463,7 @@ svg.drawn .pk{opacity:1;animation:none}
     <div>
       <span class="cell">In [4]: contact()</span>
       <h2>Let's talk about a data or AI role</h2>
-      <p>I'm looking for work as a data analyst, analytics engineer or AI/ML engineer. If you have a problem that lives in spreadsheets today, I'd like to hear about it.</p>
+      <p>I'm looking for work as a data analyst, developer, analytics engineer or AI/ML engineer. If you have a problem that lives in spreadsheets today, I'd like to hear about it.</p>
     </div>
     <div class="cbox rv">
       <div class="row">
@@ -527,18 +578,17 @@ function drawEar(){
   const ticks=W<520?[0,20,40,60]:[0,10,20,30,40,50,60];
   let s='';
   [.1,.2,.3].forEach(v=>{s+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,${v===.2?.8:.18})" ${v===.2?'stroke-dasharray="6 5" stroke-width="2"':''}/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(1)}</text>`});
-  s+=`<rect x="${X(CL[0]-.4)}" y="${t}" width="${X(CL[1]+.4)-X(CL[0]-.4)}" height="${ph}" fill="var(--amber)" opacity=".38"/>`;
   const dPath=`M${pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('L')}`;
-  s+=`<defs><clipPath id="earcp"><rect id="earclip" x="${l}" y="0" width="${pw}" height="${H}"/></clipPath></defs>`;
-  s+=`<path d="${dPath}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" stroke-linejoin="round"/>`;
-  s+=`<path d="${dPath}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" clip-path="url(#earcp)"/>`;
-  s+=`<line id="earph" x1="${X(60)}" x2="${X(60)}" y1="${t}" y2="${t+ph}" stroke="var(--amber)" stroke-width="2"/>`;
+  const body=`<rect x="${X(CL[0]-.4)}" y="${t}" width="${X(CL[1]+.4)-X(CL[0]-.4)}" height="${ph}" fill="var(--amber)" opacity=".38"/><path d="${dPath}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="7" stroke-linejoin="round"/><path d="${dPath}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>`;
+  s+=`<defs><clipPath id="earcp"><rect id="earclip" x="${l}" y="0" width="${pw}" height="${H}"/></clipPath><clipPath id="earcp2"><rect id="earclip2" x="${l}" y="0" width="0" height="${H}"/></clipPath></defs>`;
+  s+=`<g clip-path="url(#earcp)">${body}</g><g clip-path="url(#earcp2)">${body}</g>`;
+  s+=`<g id="earhead"><circle r="11" fill="#fff" opacity=".22"/><circle r="4.5" fill="#fff"/></g>`;
   ticks.forEach(v=>{s+=`<text x="${X(v)}" y="${H-6}" text-anchor="${v===0?'start':v===60?'end':'middle'}">${v}s</text>`});
   s+=`<text x="${l}" y="14" style="font-weight:800">Eye aspect ratio</text>`;
-  s+=`<text x="${X(42)}" y="${t-8}" text-anchor="middle" style="font-weight:800">Long closure: alert</text>`;
+  s+=`<text id="earlab" x="${X(42)}" y="${t-8}" text-anchor="middle" style="font-weight:800">Long closure: alert</text>`;
   s+=`<text x="${X(W<520?1:4.5)}" y="${Y(.2)+16}">Closed below the line</text>`;
   ear.innerHTML=s;
-  window.earGeo={X,l};if(window.placeHead)window.placeHead();
+  window.earGeo={X,Y,l};if(window.placeHead)window.placeHead();
 }
 const earRO=new ResizeObserver(drawEar);earRO.observe(ear.parentNode);
 
@@ -612,35 +662,77 @@ io([document.getElementById('matrix')],m=>{
 const rc=document.getElementById('receipt'),rtr=[...rc.querySelectorAll('tr')];
 if(!RM){rtr.forEach(r=>r.classList.add('wait'));io([rc],()=>rtr.forEach((r,i)=>setTimeout(()=>r.classList.remove('wait'),200+i*220)),.4)}
 
-/* live EAR monitor */
+/* live EAR monitor: hospital-style sweep, synced to the driver */
 const R={t:document.getElementById('r-t'),v:document.getElementById('r-v'),p:document.getElementById('r-p'),s:document.getElementById('r-s')};
-let simT=RM?60:0,last=0,live=false;
-const readout=tt=>{
-  const idx=Math.min(600,Math.round(tt*10)),v=pts[idx][1];
-  let c=0;for(let i=0;i<=idx;i++)if(pts[i][1]<.2)c++;
-  const inCl=tt>CL[0]+1.2&&tt<CL[1]+.4;
-  R.t.textContent=tt.toFixed(1)+'s';R.v.textContent=v.toFixed(2);R.p.textContent=(c/(idx+1)*100).toFixed(1)+'%';
-  R.s.textContent=v<.2?(inCl?'ALERT':'blink'):'open';R.s.classList.toggle('alert',v<.2&&inCl);
+const $=id=>document.getElementById(id);
+const D={hd:$('dhead'),eL:$('eyeL'),eR:$('eyeR'),m:$('mouth'),lm:$('lms'),z:[$('z0'),$('z1'),$('z2')],al:$('alertB'),hl:[$('hlL'),$('hlR')]};
+let simT=RM?60:0,pass=0,last=0,live=false;
+const GAP=3;
+const driver=(tt,v,inCl,now)=>{
+  const open=Math.max(0,Math.min(1,(v-.05)/.25)),ry=(.4+open*3.2).toFixed(2);
+  D.eL.setAttribute('ry',ry);D.eR.setAttribute('ry',ry);
+  let a=0;
+  if(tt>=CL[0]-.2&&tt<=CL[1]+.4)a=Math.min(1,(tt-CL[0]+.2)/1.2)*16+Math.sin(now/300)*1.2;
+  else if(tt>33&&tt<CL[0]-.2)a=Math.sin(tt*2.2)*2.5*((tt-33)/7);
+  D.hd.setAttribute('transform',`rotate(${a.toFixed(2)} 200 98) translate(0 ${(Math.max(0,a)*.25).toFixed(2)})`);
+  const y=tt>35.5&&tt<38?Math.sin(Math.PI*(tt-35.5)/2.5):0;
+  D.m.setAttribute('ry',(1.4+y*5).toFixed(2));D.m.setAttribute('rx',(5+y*1.2).toFixed(2));
+  D.lm.setAttribute('fill',v<.2?'#ffb400':'#3fd18b');
+  const zon=tt>CL[0]+.5&&tt<CL[1]+.4;
+  D.z.forEach((z,i)=>{const p=((now/1400)+i/3)%1;z.setAttribute('x',(226+p*80).toFixed(1));z.setAttribute('y',(62-p*44).toFixed(1));z.setAttribute('opacity',zon?Math.sin(p*Math.PI).toFixed(2):0)});
+  const fl=inCl&&Math.floor(now/260)%2===0;
+  D.al.setAttribute('opacity',inCl?(fl?1:.45):0);
+  D.hl.forEach(h=>h.setAttribute('fill',fl?'#ffb400':'#fff6cc'));
 };
 const placeHead=()=>{
-  const g=window.earGeo;if(!g)return;const tt=Math.min(simT,60),x=g.X(tt);
-  const cr=document.getElementById('earclip'),ph=document.getElementById('earph');
-  if(cr)cr.setAttribute('width',Math.max(0,x-g.l));
-  if(ph){ph.setAttribute('x1',x);ph.setAttribute('x2',x);ph.style.opacity=simT>60?0:1}
-  readout(tt);
+  const g=window.earGeo,tt=Math.min(simT,60),idx=Math.min(600,Math.round(tt*10)),v=pts[idx][1],now=performance.now();
+  const inCl=v<.2&&tt>CL[0]+1.2&&tt<CL[1]+.4;
+  if(g){
+    const x=g.X(tt),end=g.X(60),c1=$('earclip'),c2=$('earclip2'),hd=$('earhead'),lb=$('earlab');
+    if(c1)c1.setAttribute('width',Math.max(0,x-g.l));
+    if(c2){const x2=g.X(Math.min(60,tt+GAP));c2.setAttribute('x',x2);c2.setAttribute('width',pass>0?Math.max(0,end-x2):0)}
+    if(hd){hd.setAttribute('transform',`translate(${x.toFixed(1)} ${g.Y(v).toFixed(1)})`);hd.style.opacity=RM?0:1}
+    if(lb)lb.style.opacity=(tt>=CL[0]-.4||(pass>0&&tt+GAP<CL[0]-.4))?1:0;
+  }
+  let c=0;for(let i=0;i<=idx;i++)if(pts[i][1]<.2)c++;
+  R.t.textContent=tt.toFixed(1)+'s';R.v.textContent=v.toFixed(2);R.p.textContent=(c/(idx+1)*100).toFixed(1)+'%';
+  R.s.textContent=v<.2?(inCl?'ALERT':'blink'):'open';R.s.classList.toggle('alert',inCl);
+  driver(tt,v,inCl,now);
 };
 window.placeHead=placeHead;
 const tick=now=>{
   if(!live){last=0;return}
   if(last)simT+=(now-last)/1000*4;last=now;
-  if(simT>66)simT=0;
+  if(simT>=60){simT-=60;pass++}
   placeHead();requestAnimationFrame(tick);
 };
 if(!RM&&'IntersectionObserver' in window){
   const eo=new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(on&&!live){live=true;requestAnimationFrame(tick)}else if(!on)live=false});
-  eo.observe(ear.parentNode);
+  eo.observe(document.querySelector('#drowsy .pic'));
 }
 placeHead();
+
+/* Nexus route: each step appears when the ball arrives */
+const route=document.querySelector('.route'),tok=document.querySelector('.token'),steps=[...route.children];
+if(RM||!('IntersectionObserver' in window)){tok.style.display='none'}
+else{
+  route.classList.add('seq');
+  let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(route);
+  const waitVis=async()=>{while(!vis)await sleep(250)};
+  const pos=i=>steps[i].offsetTop+15;
+  (async()=>{
+    for(;;){
+      tok.style.transition='none';tok.style.top=pos(0)+'px';steps.forEach(x=>x.classList.remove('on'));
+      await sleep(60);tok.style.transition='';
+      for(let i=0;i<steps.length;i++){
+        await waitVis();
+        tok.style.top=pos(i)+'px';await sleep(i?950:400);
+        steps[i].classList.add('on');await sleep(1100);
+      }
+      await sleep(3500);await waitVis();
+    }
+  })();
+}
 
 /* ---------- copy email ---------- */
 document.getElementById('copy').addEventListener('click',async()=>{
