@@ -175,6 +175,44 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 .pbi.wait .aline{stroke-dashoffset:1}
 .pbi.wait .afill{opacity:0}
 @media(max-width:600px){.pbi-row{grid-template-columns:minmax(0,1fr)}.pbi-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sp{background:#fff;color:#111;border-radius:10px;padding:10px;display:grid;gap:10px;box-shadow:0 14px 0 -6px rgba(0,0,0,.18)}
+.sp-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.sp-bar .url{flex:1 1 9em;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;background:#f1f1f3;border:1px solid #ddd;border-radius:6px;padding:3px 8px}
+.sp-bar .chip{border:1px solid #ccc;border-radius:12px;padding:2px 9px;white-space:nowrap;font-weight:600}
+.sp-bar .chip.on{background:#111;color:#fff;border-color:#111}
+.wall{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:14px 12px;padding:10px 4px 4px;background:#f6f6f7;border-radius:8px}
+.dev{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+.dev>span{font-size:13px;font-weight:600;color:#444}
+.scr{container-type:inline-size;overflow:hidden;background:#fff;border:4px solid #1b1b1f;border-radius:8px;position:relative}
+.tv .scr{width:clamp(130px,26vw,210px);aspect-ratio:16/9;border-width:6px;border-radius:4px}
+.lap .scr{width:clamp(100px,19vw,160px);aspect-ratio:16/10;border-radius:6px 6px 0 0}
+.lap .scr::after{content:"";display:block}
+.lap>span{margin-top:0}
+.lap .scr+span{position:relative}
+.tab .scr{width:clamp(64px,11vw,92px);aspect-ratio:3/4;border-width:5px;border-radius:9px}
+.fold .scr{width:clamp(56px,9vw,74px);aspect-ratio:6/7;border-radius:8px}
+.ph .scr{width:clamp(34px,5.5vw,44px);aspect-ratio:9/19.5;border-radius:9px}
+.watch .scr{width:30px;aspect-ratio:1;border-radius:50%;border-width:4px}
+.ph.over .scr{border-color:#c2410c;box-shadow:0 0 0 3px #f97316}
+.ovt{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#c2410c;color:#fff;font-size:13px;line-height:1.2;padding:1px 6px;border-radius:8px;white-space:nowrap;z-index:1}
+.lap::after{content:"";width:calc(100% + 18px);height:6px;background:#1b1b1f;border-radius:0 0 6px 6px;order:1;margin-top:-6px}
+.lap>span{order:2}
+.mini{display:grid;gap:6%;padding:6%;animation:syncscroll 9s ease-in-out infinite;transition:background .5s}
+.mini i{display:block;border-radius:2px;background:#e3e4e8;transition:background .5s}
+.mini .mh{height:6px;background:#111}
+.mini .mhero{height:22px;background:var(--amber)}
+.mini .mc{display:grid;grid-template-columns:1fr;gap:4px}
+.mini .mc i{height:10px;background:#cfd2d8}
+.mini .mt{height:4px}
+.mini .mt.s{width:60%}
+@container (min-width:90px){.mini .mc{grid-template-columns:repeat(3,minmax(0,1fr))}.mini .mhero{height:30px}}
+@container (min-width:150px){.mini .mhero{height:40px}}
+@keyframes syncscroll{0%,12%{transform:translateY(0)}45%,62%{transform:translateY(-38%)}95%,100%{transform:translateY(0)}}
+.sp.dk .scr{background:#15171c}
+.sp.dk .mini i{background:#2b2f38}
+.sp.dk .mini .mh{background:#f2f3f5}
+.sp.dk .mini .mhero{background:#0a5cff}
+.sp.dk .mini .mc i{background:#3a404b}
 /* motion: developer and data-analyst touches */
 .code,.cell,.console pre,.console .bar,.console .foot,.readout,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
 .hero-bg{background-image:radial-gradient(color-mix(in srgb,var(--ink) 13%,transparent) 1px,transparent 1.5px);background-size:22px 22px}
@@ -259,7 +297,7 @@ svg.drawn .pk{opacity:1;animation:none}
       </dl>
       <p class="foot" id="qfoot">3 rows returned</p>
     </section>
-    <div class="map" id="map" role="img" aria-label="Transit map of my work: a trunk line through Melaka Matriculation College, UMT and MIMOS splits into four lines. Risk and data: Mi-ERM dashboard, risk pipeline, Risk Assistant, live on server. AI and vision: drowsiness monitor, Nexus HQ agents. Web and apps: LUMA storefront, checkout and payments. Analytics and BI: coursework forecasting, AutoPulse dashboard."><svg id="mapsvg"></svg></div>
+    <div class="map" id="map" role="img" aria-label="Transit map of my work: a trunk line through Melaka Matriculation College, UMT and MIMOS splits into four lines. Risk and data: Mi-ERM dashboard, risk pipeline, Risk Assistant, live on server. AI and vision: drowsiness monitor, Nexus HQ agents. Web and apps: LUMA storefront, checkout and payments, ScreenPad test pad. Analytics and BI: coursework forecasting, AutoPulse dashboard."><svg id="mapsvg"></svg></div>
   </div>
 </header>
 
@@ -267,7 +305,7 @@ svg.drawn .pk{opacity:1;animation:none}
 <section class="band sec" id="work">
   <div class="wrap">
     <span class="cell">In [1]: projects.head(5)</span>
-    <h2>Five projects, from risk registers to real-time vision</h2>
+    <h2>Six projects, from risk registers to real-time vision</h2>
     <p class="lede">Each one started from a real need and ended as something that runs. The colour of each project matches its line on the map above.</p>
 
     <article class="proj rv" id="erm" style="--c:var(--red);--tc:var(--tred)">
@@ -413,6 +451,33 @@ svg.drawn .pk{opacity:1;animation:none}
       </figure>
     </article>
 
+    <article class="proj rv" id="screenpad" style="--c:var(--amber);--tc:var(--tamber)">
+      <div>
+        <p class="tag"><span class="roundel"></span>Web &amp; apps line, developer tool</p>
+        <h3>ScreenPad, a responsive design test pad</h3>
+        <p>A local tool that shows one website on watches, phones, foldables, tablets, e-readers, laptops, monitors, TVs, car screens and kiosks, all at the same time. I directed it and built it with an AI coding assistant (Claude Code).</p>
+        <ul class="pts">
+          <li>Scroll, clicks, typing and page changes in one screen are copied to every other screen.</li>
+          <li>Flags overflow with an orange border and a "↔ +Npx" tag, and finds the site's CSS breakpoints to add screens just below and at each one.</li>
+          <li>A same-origin proxy in plain Node (no packages needed) makes sync possible, passes hot reload through, and fakes user agent, touch, dark mode and network speed per device.</li>
+          <li>Optional Playwright screenshots of every screen in Chrome, WebKit and Firefox, plus a QR code to open the page on a real phone.</li>
+        </ul>
+        <div class="stats ptxt">
+          <div><b><span data-to="84">84</span></b><span>screen sizes in 12 groups</span></div>
+          <div><b><span data-to="3">3</span></b><span>browser engines for screenshots</span></div>
+          <div><b>0</b><span>packages needed to run it</span></div>
+        </div>
+        <ul class="chips"><li>Node.js</li><li>JavaScript</li><li>HTML and CSS</li><li>WebSockets</li><li>Playwright</li></ul>
+      </div>
+      <figure class="pic amber">
+        <div class="sp" id="sp">
+          <div class="sp-bar"><span class="url">localhost:3000</span><span class="chip on">Sync on</span><span class="chip" id="spTheme">Light</span><span class="chip">True size</span></div>
+          <div class="wall"><div class="dev tv"><div class="scr"><div class="mini"><i class="mh"></i><i class="mhero"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i><i class="mt s"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i></div></div><span>TV</span></div><div class="dev lap"><div class="scr"><div class="mini"><i class="mh"></i><i class="mhero"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i><i class="mt s"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i></div></div><span>Laptop</span></div><div class="dev tab"><div class="scr"><div class="mini"><i class="mh"></i><i class="mhero"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i><i class="mt s"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i></div></div><span>Tablet</span></div><div class="dev fold"><div class="scr"><div class="mini"><i class="mh"></i><i class="mhero"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i><i class="mt s"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i></div></div><span>Fold</span></div><div class="dev ph over"><div class="scr"><div class="mini"><i class="mh"></i><i class="mhero"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i><i class="mt s"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i></div></div><b class=ovt>↔ +24px</b><span>Phone</span></div><div class="dev watch"><div class="scr"><div class="mini"><i class="mh"></i><i class="mhero"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i><i class="mt s"></i><div class="mc"><i></i><i></i><i></i></div><i class="mt"></i></div></div><span>Watch</span></div></div>
+        </div>
+        <figcaption>One page on six of the 84 screens, scrolling in sync. The phone shows the overflow warning.</figcaption>
+      </figure>
+    </article>
+
     <article class="proj rv" id="autopulse" style="--c:var(--green);--tc:var(--tgreen)">
       <div>
         <p class="tag"><span class="roundel"></span>Analytics &amp; BI line, personal project</p>
@@ -543,7 +608,7 @@ const LINES=[
   {id:'green',name:'Analytics & BI',k:-2,st:[['Coursework forecasting','#experience'],['AutoPulse dashboard','#autopulse']]},
   {id:'blue',name:'AI & vision',k:-1,st:[['Drowsiness monitor','#drowsy'],['Nexus HQ agents','#nexus']]},
   {id:'red',name:'Risk & data',k:0,st:[['Mi-ERM dashboard','#erm'],['Risk pipeline','#erm'],['Risk Assistant','#erm'],['Live on server','#erm']]},
-  {id:'amber',name:'Web & apps',k:1,st:[['LUMA storefront','#luma'],['Checkout & payments','#luma']]}
+  {id:'amber',name:'Web & apps',k:1,st:[['LUMA storefront','#luma'],['Checkout & payments','#luma'],['ScreenPad test pad','#screenpad']]}
 ];
 const TRUNK=[['Matriculation','Melaka'],['UMT','BSc, 2023'],['MIMOS','Intern, 2026']];
 const tcol={green:'var(--tgreen)',blue:'var(--tblue)',red:'var(--tred)',amber:'var(--tamber)'};
@@ -801,6 +866,12 @@ const drawArea=()=>{const W=as.parentNode.clientWidth,H=as.parentNode.clientHeig
 const areaRO=new ResizeObserver(drawArea);areaRO.observe(as.parentNode);
 const pb=document.getElementById('pbi');
 if(!RM){pb.classList.add('wait');io([pb],()=>setTimeout(()=>pb.classList.remove('wait'),150),.3)}
+}
+
+/* ScreenPad: flip every screen between light and dark */
+{
+const sp=document.getElementById('sp'),st=document.getElementById('spTheme');
+if(!RM)setInterval(()=>{const d=sp.classList.toggle('dk');st.textContent=d?'Dark':'Light'},4500);
 }
 
 /* ---------- copy email ---------- */
