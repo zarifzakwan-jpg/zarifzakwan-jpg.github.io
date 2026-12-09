@@ -612,7 +612,7 @@ document.getElementById('mlegend').innerHTML=BANDS.map(b=>{const t=`<li><i style
 /* ---------- eye aspect ratio trace ---------- */
 const ear=document.getElementById('earsvg');
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const BL=[3.5,9,15.2,21.5,27,33,53.5],CL=[40,45];
+const BL=[3.5,9,15.2,21.5,27,33,54.5],CL=[40,50];
 const pts=[];
 for(let i=0;i<=600;i++){
   const t=i/10;let v=.3+.012*Math.sin(t*1.3)+(rnd()-.5)*.016;
@@ -634,7 +634,7 @@ function drawEar(){
   s+=`<g id="earhead"><circle r="11" fill="#fff" opacity=".22"/><circle r="4.5" fill="#fff"/></g>`;
   ticks.forEach(v=>{s+=`<text x="${X(v)}" y="${H-6}" text-anchor="${v===0?'start':v===60?'end':'middle'}">${v}s</text>`});
   s+=`<text x="${l}" y="14" style="font-weight:800">Eye aspect ratio</text>`;
-  s+=`<text id="earlab" x="${X(42.5)}" y="${t-8}" text-anchor="middle" style="font-weight:800">Long closure: alert</text>`;
+  s+=`<text id="earlab" x="${X(45)}" y="${t-8}" text-anchor="middle" style="font-weight:800">Long closure: alert</text>`;
   s+=`<text x="${X(W<520?1:4.5)}" y="${Y(.2)+16}">Closed below the line</text>`;
   ear.innerHTML=s;
   window.earGeo={X,Y,l};if(window.placeHead)window.placeHead();
