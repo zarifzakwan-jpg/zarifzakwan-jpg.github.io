@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zarif Zakwan Portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a data analytics student and risk management intern. Visitors read about projects in risk dashboards, computer vision, e-commerce, AI agents and Power BI, plus experience, skills and contact details. It is drawn as a transit map where each skill track is a coloured line and each project a station, like a metro diagram or CV site.">
+<meta name="claude:search" content="A personal portfolio website for a data analytics student and risk management intern. Visitors read about projects in risk dashboards, computer vision, e-commerce, AI agents, Power BI and an online photobooth, plus experience, skills and contact details. It is drawn as a transit map where each skill track is a coloured line and each project a station, like a metro diagram or CV site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -218,6 +218,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 .scr.live .mini{visibility:hidden}
 html.embed{scroll-behavior:auto;scrollbar-width:none}
 html.embed::-webkit-scrollbar{display:none}
+.film{background:#131417;border-radius:4px;padding:14px 26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:360px;align-self:center;transform:rotate(1.5deg);box-shadow:0 14px 0 -6px rgba(0,0,0,.18)}
+.film svg{display:block;width:100%;height:auto;border-radius:2px}
+.film .fr{transition:opacity .5s calc(.5s + var(--i)*.35s)}
+.js .proj:not(.in) .film .fr{opacity:0}
 /* motion: developer and data-analyst touches */
 .code,.cell,.console pre,.console .bar,.console .foot,.readout,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
 .hero-bg{background-image:radial-gradient(color-mix(in srgb,var(--ink) 13%,transparent) 1px,transparent 1.5px);background-size:22px 22px}
@@ -302,15 +306,15 @@ svg.drawn .pk{opacity:1;animation:none}
       </dl>
       <p class="foot" id="qfoot">3 rows returned</p>
     </section>
-    <div class="map" id="map" role="img" aria-label="Transit map of my work: a trunk line through Melaka Matriculation College, UMT and MIMOS splits into four lines. Risk and data: Mi-ERM dashboard, risk pipeline, Risk Assistant, live on server. AI and vision: drowsiness monitor, Nexus HQ agents. Web and apps: LUMA storefront, checkout and payments, ScreenPad test pad. Analytics and BI: coursework forecasting, AutoPulse dashboard."><svg id="mapsvg"></svg></div>
+    <div class="map" id="map" role="img" aria-label="Transit map of my work: a trunk line through Melaka Matriculation College, UMT and MIMOS splits into four lines. Risk and data: Mi-ERM dashboard, risk pipeline, Risk Assistant, live on server. AI and vision: drowsiness monitor, Nexus HQ agents. Web and apps: LUMA storefront, checkout and payments, ScreenPad test pad, Jauh Booth. Analytics and BI: coursework forecasting, AutoPulse dashboard."><svg id="mapsvg"></svg></div>
   </div>
 </header>
 
 <main>
 <section class="band sec" id="work">
   <div class="wrap">
-    <span class="cell">In [1]: projects.head(5)</span>
-    <h2>Six projects, from risk registers to real-time vision</h2>
+    <span class="cell">In [1]: projects.head(7)</span>
+    <h2>Seven projects, from risk registers to real-time vision</h2>
     <p class="lede">Each one started from a real need and ended as something that runs. The colour of each project matches its line on the map above.</p>
 
     <article class="proj rv" id="erm" style="--c:var(--red);--tc:var(--tred)">
@@ -520,6 +524,24 @@ svg.drawn .pk{opacity:1;animation:none}
         <figcaption>The Market overview page, redrawn from the report's own dataset: 2,500 cars, 7 brands, 28 models, model years 2000 to 2023.</figcaption>
       </figure>
     </article>
+    <article class="proj rv" id="jauhbooth" style="--c:var(--amber);--tc:var(--tamber)">
+      <div>
+        <p class="tag"><span class="roundel"></span>Web &amp; apps line, personal project</p>
+        <h3>Jauh Booth, a photobooth for two places</h3>
+        <p>"Jauh" is Malay for far. One person takes six photos and sends a link. A friend opens it anywhere, poses next to them, and both end up side by side on one film print. The idea and look are mine, built through AI-assisted development.</p>
+        <ul class="pts">
+          <li>A vision model in the browser cuts each person out of their room and puts both on the same backdrop.</li>
+          <li>The friend needs no app or account, and sees themselves beside the first person while posing.</li>
+          <li>The finished print can be saved or opened on another phone by QR code. Photos are deleted after 7 days.</li>
+        </ul>
+        <ul class="chips"><li>JavaScript</li><li>MediaPipe</li><li>Canvas</li><li>Cloudflare Workers</li><li>GitHub Pages</li></ul>
+        <p style="margin-top:18px"><a class="btn solid" href="https://zarifzakwan-jpg.github.io/photobooth/" target="_blank" rel="noopener">Open Jauh Booth</a></p>
+      </div>
+      <figure class="pic amber">
+        <div class="film" id="film" role="img" aria-label="A black film print with six photos of two people side by side"></div>
+        <figcaption>One person starts the print, the other joins from somewhere else.</figcaption>
+      </figure>
+    </article>
   </div>
 </section>
 
@@ -623,7 +645,7 @@ const LINES=[
   {id:'green',name:'Analytics & BI',k:-2,st:[['Coursework forecasting','#experience'],['AutoPulse dashboard','#autopulse']]},
   {id:'blue',name:'AI & vision',k:-1,st:[['Drowsiness monitor','#drowsy'],['Nexus HQ agents','#nexus']]},
   {id:'red',name:'Risk & data',k:0,st:[['Mi-ERM dashboard','#erm'],['Risk pipeline','#erm'],['Risk Assistant','#erm'],['Live on server','#erm']]},
-  {id:'amber',name:'Web & apps',k:1,st:[['LUMA storefront','#luma'],['Checkout & payments','#luma'],['ScreenPad test pad','#screenpad']]}
+  {id:'amber',name:'Web & apps',k:1,st:[['LUMA storefront','#luma'],['Checkout & payments','#luma'],['ScreenPad test pad','#screenpad'],['Jauh Booth','#jauhbooth']]}
 ];
 const TRUNK=[['Matriculation','Melaka'],['UMT','BSc, 2023'],['MIMOS','Intern, 2026']];
 const tcol={green:'var(--tgreen)',blue:'var(--tblue)',red:'var(--tred)',amber:'var(--tamber)'};
@@ -688,6 +710,17 @@ mx+='<span class="ax"></span>'+[1,2,3,4,5].map(i=>`<span class="ax">${i}</span>`
 document.getElementById('matrix').innerHTML=mx;
 let lo=0;
 document.getElementById('mlegend').innerHTML=BANDS.map(b=>{const t=`<li><i style="background:rgba(255,255,255,${b[2]});outline:1px solid rgba(255,255,255,.5)"></i>${b[1]} ${lo+1}–${b[0]}</li>`;lo=b[0];return t}).join('');
+
+/* ---------- Jauh Booth print: two people, one frame ---------- */
+const sitter=(b,i)=>{
+  const k='#17181b',s=b?'#d3cdc7':'#aaa49e',ln=`fill="none" stroke="${k}" stroke-width="5" stroke-linecap="round"`;
+  const lean=(b?[0,5,-11,0,8,10]:[0,-4,11,0,-9,6])[i];
+  const mouth=i===4?`<path d="M82 146h36a18 18 0 0 1-36 0z" fill="${k}"/>`:`<path d="M84 147q16 15 32 0" ${ln}/>`;
+  const head=b?`<path d="M100 62c-42 0-62 34-60 76 1 40 14 78 60 78s59-38 60-78c2-42-18-76-60-76z" fill="#62646b"/><ellipse cx="100" cy="130" rx="42" ry="47" fill="${s}"/>`:`<circle cx="100" cy="130" r="50" fill="${s}"/><path d="M48 128c-4-50 28-66 56-64 32 2 52 26 47 62-8-20-22-30-40-31-24-1-50 8-63 33z" fill="${k}"/>`;
+  const heart=i===3?`<g transform="${b?'translate(340) scale(-1 1)':''}" fill="none" stroke="${s}" stroke-linecap="round"><path d="M134 236L98 330" stroke-width="20"/><path d="M168 206c-8-20-40-20-40 8 0 22 22 34 40 50" stroke-width="15"/></g>`:'';
+  return `<g${b?' class="fr"':''}><g transform="translate(${b?140:0} 22) rotate(${lean} 100 300)"><path d="M18 330c0-96 30-128 82-128s82 32 82 128z" fill="${b?k:'#2b2d33'}"/><rect x="82" y="165" width="36" height="48" rx="16" fill="${s}"/>${head}<circle cx="83" cy="126" r="5" fill="${k}"/><circle cx="117" cy="126" r="5" fill="${k}"/>${mouth}</g>${heart}</g>`;
+};
+document.getElementById('film').innerHTML=[0,1,2,3,4,5].map(i=>`<svg viewBox="0 0 340 320" style="--i:${i}"><rect width="340" height="320" fill="#e4e3e0"/>${sitter(0,i)}${sitter(1,i)}</svg>`).join('');
 
 /* ---------- eye aspect ratio trace ---------- */
 const ear=document.getElementById('earsvg');
